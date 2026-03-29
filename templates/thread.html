@@ -1,3 +1,4 @@
+<!--
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -359,5 +360,95 @@
 
 
     </div>
+</body>
+</html>
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* Add a quick style for the images inside the sketches */
+        .sketch img { max-width: 100%; max-height: 100%; }
+        .reply-section { margin-top: 40px; border-top: 1px solid var(--card); padding-top: 20px; }
+        textarea { width: 100%; background: var(--card); color: white; border: 1px solid var(--ink); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="topbar">
+            <a class="create-btn" href="{{ url_for('home') }}"><span>H</span> home</a>
+        </div>
+
+        <section class="upper">
+            <aside class="nav">
+                <h4>{{ thread.title }}</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}" style="color: inherit; text-decoration: none;">← Back to Home</a></li>
+                </ul>
+            </aside>
+
+            <div class="feed">
+                {% for post in thread.posts %}
+                <article class="card">
+                    <div>
+                        <h3>{{ post.username }}</h3>
+                        <p>{{ post.description }}</p>
+                    </div>
+                    <div class="sketch">
+                        {% if post.whiteboard_data %}
+                            <img src="{{ post.whiteboard_data }}" alt="Sketch">
+                        {% else %}
+                            No Sketch
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+
+                <div class="reply-section">
+                    <h3>Post a Reply</h3>
+                    <form action="{{ url_for('reply', thread_id=thread.id) }}" method="POST" id="replyForm">
+                        <textarea name="description" placeholder="Write your reply..." required></textarea>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <canvas id="replyCanvas" width="300" height="150" style="background: white; border-radius: 8px; cursor: crosshair;"></canvas>
+                            <br>
+                            <button type="button" onclick="ctx.clearRect(0,0,300,150)">Clear Drawing</button>
+                        </div>
+
+                        <input type="hidden" name="whiteboard_data" id="whiteboard_data">
+                        <button type="submit" class="create-btn" style="background: var(--ink); color: white; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;">
+                            Submit Reply
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('replyCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        function draw(e) {
+            if (!drawing) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        canvas.addEventListener('mousedown', () => drawing = true);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', () => { drawing = false; ctx.beginPath(); });
+
+        document.getElementById('replyForm').onsubmit = () => {
+            // Only save if the canvas isn't empty (optional)
+            document.getElementById('whiteboard_data').value = canvas.toDataURL();
+        };
+    </script>
 </body>
 </html>
