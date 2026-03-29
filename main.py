@@ -13,7 +13,10 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password = db.Column(db.String(120), nullable=False)
-    
+with app.app_context():
+    db.create_all()
+print(db)
+
 @app.route('/')
 def index():
     return render_template('signin.html')
@@ -30,6 +33,8 @@ def signup():
         new_user = User(username=username, password=password)
         db.session.add(new_user)
         db.session.commit()
+        session['username'] = username
+        return redirect(url_for('home'))
     return render_template('signup.html')
 @app.route('/signin', methods=['GET', 'POST'])
 def signin():
@@ -43,13 +48,18 @@ def signin():
             session['username'] = username
             db.session.commit()
             print("The session user is:" , session.get('username'))
-            return render_template('home.html', username=username)
+            return redirect(url_for('home'))
+        
     return render_template('signin.html')
 @app.route('/home')
 def home():
     if 'username' not in session:
         return redirect(url_for('index'))
-    return render_template('home.html', username=session['username'])
+    cards = [
+        {"id": 1, "name": "John Doe", "desc": "Lorem ipsum blah blah blah"},
+        {"id": 2, "name": "Jane Doe", "desc": "Lorem ipsum blah blah blah"},
+    ]
+    return render_template('home.html', cards=cards, username = session['username'])
 
 
 
