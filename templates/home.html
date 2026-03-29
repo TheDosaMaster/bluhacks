@@ -54,6 +54,8 @@
             font-weight: 600;
             text-transform: lowercase;
             letter-spacing: 0.2px;
+            text-decoration: none;
+            color: inherit;
         }
 
         .create-btn span {
@@ -105,10 +107,16 @@
         }
 
         .card-link {
-        display: block; 
-        text-decoration: none;
-        color: inherit; 
-        cursor: pointer; 
+            display: block; 
+            text-decoration: none;
+            color: inherit; 
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .card-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
         }
 
         .card {
@@ -301,7 +309,7 @@
 <body>
     <div class="page">
         <div class="topbar">
-            <div class="create-btn"><span>＋</span> create new</div>
+            <a class="create-btn" href="{{ url_for('home') }}"><span>H</span> home</a>
         </div>
 
         <section class="upper">
@@ -314,12 +322,11 @@
             </aside>
 
             <div class="feed">
-                {% for card in cards %}
-                <a class="card" href="{{ url_for('item_detail', item_id=card.id) }}"
-">
+                {% for thread in threads %}
+                <a class="card card-link" href="{{ url_for('thread', thread_id=thread.id) }}">
                 <div>
-                    <h3>{{ card.name }}</h3>
-                    <p>{{ card.desc }}</p>
+                    <h3>{{ thread.op }}</h3>
+                    <p>{{ thread.title }}</p>
                 </div>
                 <div class="sketch">Thing</div>
                 </a>

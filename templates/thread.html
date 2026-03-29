@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1f1f1;
+            --bg-2: #e6e6e6;
+            --panel: #d9d9d9;
+            --card: #cfcfcf;
+            --white: #ffffff;
+            --ink: #1f1f1f;
+            --muted: #6a6a6a;
+            --shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Space Grotesk", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+            #f1f1f1;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 32px auto 48px;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .topbar {
+            background: var(--panel);
+            padding: 12px 16px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            width: fit-content;
+        }
+
+        .create-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            text-transform: lowercase;
+            letter-spacing: 0.2px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .create-btn span {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            font-size: 18px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+        }
+
+        .upper {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 24px;
+            align-items: start;
+            position: relative;
+        }
+
+        .nav {
+            background: var(--panel);
+            padding: 18px 16px;
+            border-radius: 8px;
+            min-height: 220px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav h4 {
+            margin: 0 0 16px;
+            font-size: 14px;
+            text-transform: none;
+        }
+
+        .nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .feed {
+            display: grid;
+            gap: 16px;
+        }
+
+        .card-link {
+            display: block; 
+            text-decoration: none;
+            color: inherit; 
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .card-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .card {
+            background: var(--panel);
+            padding: 14px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 180px;
+            gap: 16px;
+            align-items: center;
+            box-shadow: var(--shadow);
+            min-height: 110px;
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .sketch {
+            background: var(--white);
+            border-radius: 4px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Caveat", cursive;
+            font-size: 28px;
+            color: #4e4e4e;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+
+        .divider-pill {
+            display: none;
+        }
+
+        .right {
+            display: none;
+        }
+
+        .search {
+            background: var(--white);
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+
+        .search .icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #8c8c8c;
+            position: relative;
+        }
+
+        .search .icon::after {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 2px;
+            background: #8c8c8c;
+            bottom: -5px;
+            right: -4px;
+            transform: rotate(40deg);
+            border-radius: 999px;
+        }
+
+        .recent {
+            display: grid;
+            gap: 12px;
+        }
+
+        .recent h4 {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .mini-card {
+            background: var(--panel);
+            border-radius: 8px;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr 80px;
+            gap: 10px;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .mini-card h5 {
+            margin: 0 0 4px;
+            font-size: 13px;
+        }
+
+        .mini-card p {
+            margin: 0;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .mini-card .sketch {
+            height: 58px;
+            font-size: 20px;
+        }
+
+        .composer {
+            background: var(--panel);
+            border-radius: 10px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 18px;
+            align-items: center;
+            min-height: 200px;
+            box-shadow: var(--shadow);
+        }
+
+        .composer h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        .composer p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .canvas {
+            background: var(--white);
+            border-radius: 6px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4e4e4e;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 980px) {
+            .upper {
+                grid-template-columns: 1fr;
+            }
+
+            .divider-pill {
+                display: none;
+            }
+
+            .composer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                width: 100%;
+            }
+
+            .card,
+            .mini-card {
+                grid-template-columns: 1fr;
+            }
+
+            .sketch,
+            .mini-card .sketch,
+            .canvas {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        
+        <div class="topbar">
+            <a class="create-btn" href="{{ url_for('home') }}"><span>H</span> home</a>
+        </div>
+
+        <section class="upper">
+            <aside class="nav">
+                <h4>Navigation stuff</h4>
+                <ul>
+                    <li>Home</li>
+                    <li>Popular</li>
+                </ul>
+            </aside>
+
+            <div class="feed">
+                {% for post in thread.posts %}
+                <article class="card">
+                    <div>
+                        <h3>{{ post.user }}</h3>
+                        <p>{{ post.text }}</p>
+                    </div>
+                    <div class="sketch">Thing</div>
+                </article>
+                {% endfor %}
+
+            </div>
+
+
+
+            <aside class="right">
+                <div class="search">
+                    <div class="icon" aria-hidden="true"></div>
+                    search
+                </div>
+
+                <div class="recent">
+                    <h4>Recent</h4>
+
+                    <div class="mini-card">
+                        <div>
+                            <h5>Someone</h5>
+                            <p>Lorem ipsum blah blah blah</p>
+                        </div>
+                        <div class="sketch">Thing</div>
+                    </div>
+
+                    <div class="mini-card">
+                        <div>
+                            <h5>Someone else</h5>
+                            <p>Lorem ipsum blah blah blah</p>
+                        </div>
+                        <div class="sketch">Thing</div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="composer">
+            <div>
+                <h2>Title/Name</h2>
+                <p>Type message here</p>
+            </div>
+            <div class="canvas">Draw stuff here</div>
+        </section>
+    </div>
+</body>
+</html>
