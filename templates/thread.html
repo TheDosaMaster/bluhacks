@@ -1,454 +1,287 @@
-<!--
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>{{ thread.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #000000;
-            --bg-2: #1e1e1e;
-            --panel: #212121;
-            --card: #2b2b2b;
-            --white: #ffffff;
-            --ink: #54a9dd;
-            --muted: #e7e7e7;
-            --shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+            --bg: #111111;
+            --surface: #1a1a1a;
+            --border: #2e2e2e;
+            --accent: #54a9dd;
+            --text: #e8e8e8;
+            --muted: #888;
+            --op-bg: #1c2430;
+            --op-border: #54a9dd;
+            --reply-bg: #1a1a1a;
+            --connector: #2e2e2e;
         }
-
-        * {
-            box-sizing: border-box;
-        }
-       body {
-            margin: 0;
-            font-family: "Space Grotesk", "Segoe UI", sans-serif;
-            color: var(--ink);
-            background:
-            #1e1e1e;
+ 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        body {
+            font-family: "Syne", sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
+            padding: 40px 24px 80px;
         }
-
+ 
         .page {
-            max-width: 1100px;
-            margin: 32px auto 48px;
-            padding: 0 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
+            max-width: 720px;
+            margin: 0 auto;
         }
-
+ 
         .topbar {
-            background: var(--panel);
-            padding: 12px 16px;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-            width: fit-content;
-        }
-
-        .create-btn {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            text-transform: lowercase;
-            letter-spacing: 0.2px;
-            text-decoration: none;
-            color: inherit;
+            gap: 14px;
+            margin-bottom: 36px;
         }
-
-        .create-btn span {
-            width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--white);
-            font-size: 18px;
-            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-        }
-
-        .upper {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 24px;
-            align-items: start;
-            position: relative;
-        }
-
-        .nav {
-            background: var(--panel);
-            padding: 18px 16px;
-            border-radius: 8px;
-            min-height: 220px;
-            box-shadow: var(--shadow);
-        }
-
-        .nav h4 {
-            margin: 0 0 16px;
-            font-size: 14px;
-            text-transform: none;
-        }
-
-        .nav ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            display: grid;
-            gap: 12px;
-            font-weight: 600;
-        }
-
-        .feed {
-            display: grid;
-            gap: 16px;
-        }
-
-        .card-link {
-            display: block; 
-            text-decoration: none;
-            color: inherit; 
-            cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-
-        .card-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
-        }
-
-        .card {
-            background: var(--panel);
-            padding: 14px;
-            border-radius: 8px;
-            display: grid;
-            grid-template-columns: 1fr 180px;
-            gap: 16px;
-            align-items: center;
-            box-shadow: var(--shadow);
-            min-height: 110px;
-        }
-
-        .card h3 {
-            margin: 0 0 6px;
-            font-size: 15px;
-        }
-
-        .card p {
-            margin: 0;
+ 
+        .back-btn {
+            font-family: "IBM Plex Mono", monospace;
             font-size: 12px;
             color: var(--muted);
-        }
-
-        .sketch {
-            background: var(--white);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
             border-radius: 4px;
-            height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Caveat", cursive;
-            font-size: 28px;
-            color: #4e4e4e;
-            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+            transition: color 0.15s, border-color 0.15s;
+            letter-spacing: 0.05em;
         }
-
-        .divider-pill {
-            display: none;
+        .back-btn:hover { color: var(--accent); border-color: var(--accent); }
+ 
+        /* Title sits on top, visually connected to OP post below */
+        .thread-title-bar {
+            border: 1px solid var(--op-border);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            padding: 16px 22px 14px;
+            background: #162030;
         }
-
-        .right {
-            display: none;
+ 
+        .thread-label {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
         }
-
-        .search {
-            background: var(--white);
-            border-radius: 999px;
-            padding: 8px 14px;
+ 
+        .thread-title {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text);
+        }
+ 
+        /* OP post — no top border/radius, flows from title bar */
+        .op-post {
+            background: var(--op-bg);
+            border: 1px solid var(--op-border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 20px 22px 24px;
+        }
+ 
+        .post-header {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            box-shadow: var(--shadow);
+            margin-bottom: 14px;
         }
-
-        .search .icon {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 2px solid #8c8c8c;
+ 
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+ 
+        .post-meta { display: flex; flex-direction: column; gap: 2px; }
+ 
+        .post-author { font-size: 14px; font-weight: 600; }
+ 
+        .op-badge {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+ 
+        .post-body { font-size: 15px; line-height: 1.65; color: #ccc; }
+ 
+        .post-drawing {
+            margin-top: 14px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .post-drawing img { width: 100%; display: block; }
+ 
+        .replies-section {
+            display: flex;
+            flex-direction: column;
+            padding-left: 32px;
             position: relative;
+            margin-top: 0;
         }
-
-        .search .icon::after {
+ 
+       
+        .replies-section::before {
             content: "";
             position: absolute;
-            width: 7px;
-            height: 2px;
-            background: #8c8c8c;
-            bottom: -5px;
-            right: -4px;
-            transform: rotate(40deg);
+            left: 14px;
+            top: 0;
+            bottom: 56px;
+            width: 2px;
+            background: var(--connector);
             border-radius: 999px;
         }
-
-        .recent {
-            display: grid;
-            gap: 12px;
+ 
+        .reply-wrapper {
+            position: relative;
+            padding-top: 12px;
         }
-
-        .recent h4 {
-            margin: 0;
-            font-size: 13px;
+ 
+        /* Horizontal tick into each reply */
+        .reply-wrapper::before {
+            content: "";
+            position: absolute;
+            left: -18px;
+            top: 30px;
+            width: 18px;
+            height: 2px;
+            background: var(--connector);
         }
-
-        .mini-card {
-            background: var(--panel);
-            border-radius: 8px;
-            padding: 12px;
-            display: grid;
-            grid-template-columns: 1fr 80px;
-            gap: 10px;
-            align-items: center;
-            box-shadow: var(--shadow);
-        }
-
-        .mini-card h5 {
-            margin: 0 0 4px;
-            font-size: 13px;
-        }
-
-        .mini-card p {
-            margin: 0;
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .mini-card .sketch {
-            height: 58px;
-            font-size: 20px;
-        }
-
-        .composer {
-            background: var(--panel);
+ 
+        .reply-post {
+            background: var(--reply-bg);
+            border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 22px;
-            display: grid;
-            grid-template-columns: 1fr 220px;
-            gap: 18px;
-            align-items: center;
-            min-height: 200px;
-            box-shadow: var(--shadow);
+            padding: 16px 20px;
         }
-
-        .composer h2 {
-            margin: 0 0 8px;
-            font-size: 22px;
+ 
+        .reply-post .avatar {
+            background: #222;
+            color: var(--accent);
+            border: 1px solid var(--border);
         }
-
-        .composer p {
-            margin: 0;
+ 
+        .reply-post .post-body { font-size: 14px; color: #bbb; }
+ 
+        .empty-replies {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 12px;
             color: var(--muted);
-            font-size: 14px;
+            padding: 18px 0 8px;
         }
-
-        .canvas {
-            background: var(--white);
-            border-radius: 6px;
-            height: 160px;
-            display: flex;
+ 
+        .reply-cta { padding-top: 14px; }
+ 
+        .reply-btn {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: #4e4e4e;
-            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+            gap: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--bg);
+            background: var(--accent);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: opacity 0.15s;
         }
-
-        @media (max-width: 980px) {
-            .upper {
-                grid-template-columns: 1fr;
-            }
-
-            .divider-pill {
-                display: none;
-            }
-
-            .composer {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .topbar {
-                width: 100%;
-            }
-
-            .card,
-            .mini-card {
-                grid-template-columns: 1fr;
-            }
-
-            .sketch,
-            .mini-card .sketch,
-            .canvas {
-                width: 100%;
-            }
-        }
+        .reply-btn:hover { opacity: 0.85; }
     </style>
 </head>
 <body>
     <div class="page">
-        
+ 
         <div class="topbar">
-            <a class="create-btn" href="{{ url_for('home') }}"><span>H</span> home</a>
+            <a class="back-btn" href="{{ url_for('home') }}">← home</a>
         </div>
-
-        <section class="upper">
-            <aside class="nav">
-                <h4>PolyMind</h4>
-                <ul>
-                    <li>Home</li>
-                    <li>Popular</li>
-                </ul>
-            </aside>
-
-            <div class="feed">
-                {% for post in thread.posts %}
-                <article class="card">
-                    <div>
-                        <h3>{{ post.user }}</h3>
-                        <p>{{ post.text }}</p>
-                    </div>
-                    <div class="sketch">Thing</div>
-                </article>
-                {% endfor %}
-
+ 
+        {% if thread.posts %}
+ 
+        <!-- TITLE BAR — sits on top of OP post, no gap between them -->
+        <div class="thread-title-bar">
+            <div class="thread-label">thread</div>
+            <h1 class="thread-title">{{ thread.title }}</h1>
+        </div>
+ 
+        <!-- OP POST — visually joined to title bar above -->
+        <div class="op-post">
+            <div class="post-header">
+                <div class="avatar">{{ thread.posts[0].username[0].upper() }}</div>
+                <div class="post-meta">
+                    <span class="post-author">{{ thread.posts[0].username }}</span>
+                    <span class="op-badge">original poster</span>
+                </div>
             </div>
-
-
-
-            <aside class="right">
-                <div class="search">
-                    <div class="icon" aria-hidden="true"></div>
-                    search
+            {% if thread.posts[0].description %}
+                <p class="post-body">{{ thread.posts[0].description }}</p>
+            {% endif %}
+            {% if thread.posts[0].whiteboard_data %}
+                <div class="post-drawing">
+                    <img src="{{ thread.posts[0].whiteboard_data }}" alt="Drawing">
                 </div>
-
-                <div class="recent">
-                    <h4>Recent</h4>
-
-                    <div class="mini-card">
-                        <div>
-                            <h5>Someone</h5>
-                            <p>Lorem ipsum blah blah blah</p>
-                        </div>
-                        <div class="sketch">Thing</div>
-                    </div>
-
-                    <div class="mini-card">
-                        <div>
-                            <h5>Someone else</h5>
-                            <p>Lorem ipsum blah blah blah</p>
-                        </div>
-                        <div class="sketch">Thing</div>
-                    </div>
-                </div>
-            </aside>
-        </section>
-
-
-    </div>
-</body>
-</html>
--->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <style>
-        /* Add a quick style for the images inside the sketches */
-        .sketch img { max-width: 100%; max-height: 100%; }
-        .reply-section { margin-top: 40px; border-top: 1px solid var(--card); padding-top: 20px; }
-        textarea { width: 100%; background: var(--card); color: white; border: 1px solid var(--ink); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
-    </style>
-</head>
-<body>
-    <div class="page">
-        <div class="topbar">
-            <a class="create-btn" href="{{ url_for('home') }}"><span>H</span> home</a>
+            {% endif %}
         </div>
-
-        <section class="upper">
-            <aside class="nav">
-                <h4>{{ thread.title }}</h4>
-                <ul>
-                    <li><a href="{{ url_for('home') }}" style="color: inherit; text-decoration: none;">← Back to Home</a></li>
-                </ul>
-            </aside>
-
-            <div class="feed">
-                {% for post in thread.posts %}
-                <article class="card">
-                    <div>
-                        <h3>{{ post.username }}</h3>
-                        <p>{{ post.description }}</p>
-                    </div>
-                    <div class="sketch">
+ 
+        <div class="replies-section">
+ 
+            {% if thread.posts | length > 1 %}
+                {% for post in thread.posts[1:] %}
+                <div class="reply-wrapper">
+                    <div class="reply-post">
+                        <div class="post-header">
+                            <div class="avatar">{{ post.username[0].upper() }}</div>
+                            <div class="post-meta">
+                                <span class="post-author">{{ post.username }}</span>
+                            </div>
+                        </div>
+                        {% if post.description %}
+                            <p class="post-body">{{ post.description }}</p>
+                        {% endif %}
                         {% if post.whiteboard_data %}
-                            <img src="{{ post.whiteboard_data }}" alt="Sketch">
-                        {% else %}
-                            No Sketch
+                            <div class="post-drawing">
+                                <img src="{{ post.whiteboard_data }}" alt="Drawing">
+                            </div>
                         {% endif %}
                     </div>
-                </article>
-                {% endfor %}
-
-                <div class="reply-section">
-                    <h3>Post a Reply</h3>
-                    <form action="{{ url_for('reply', thread_id=thread.id) }}" method="POST" id="replyForm">
-                        <textarea name="description" placeholder="Write your reply..." required></textarea>
-                        
-                        <div style="margin-bottom: 10px;">
-                            <canvas id="replyCanvas" width="300" height="150" style="background: white; border-radius: 8px; cursor: crosshair;"></canvas>
-                            <br>
-                            <button type="button" onclick="ctx.clearRect(0,0,300,150)">Clear Drawing</button>
-                        </div>
-
-                        <input type="hidden" name="whiteboard_data" id="whiteboard_data">
-                        <button type="submit" class="create-btn" style="background: var(--ink); color: white; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;">
-                            Submit Reply
-                        </button>
-                    </form>
                 </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-replies">no replies yet — be the first!</p>
+            {% endif %}
+ 
+            <div class="reply-cta">
+                <a class="reply-btn" href="{{ url_for('replymethod', thread_id=thread.id) }}">
+                    ✏️ draw a reply
+                </a>
             </div>
-        </section>
+ 
+        </div>
+ 
+        {% else %}
+            <p style="color:#888; font-family: monospace;">This thread has no posts.</p>
+        {% endif %}
+ 
     </div>
-
-    <script>
-        const canvas = document.getElementById('replyCanvas');
-        const ctx = canvas.getContext('2d');
-        let drawing = false;
-
-        function draw(e) {
-            if (!drawing) return;
-            const rect = canvas.getBoundingClientRect();
-            ctx.lineWidth = 2;
-            ctx.lineCap = 'round';
-            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
-        }
-
-        canvas.addEventListener('mousedown', () => drawing = true);
-        canvas.addEventListener('mousemove', draw);
-        window.addEventListener('mouseup', () => { drawing = false; ctx.beginPath(); });
-
-        document.getElementById('replyForm').onsubmit = () => {
-            // Only save if the canvas isn't empty (optional)
-            document.getElementById('whiteboard_data').value = canvas.toDataURL();
-        };
-    </script>
 </body>
 </html>

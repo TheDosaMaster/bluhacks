@@ -197,8 +197,8 @@
 </head>
 <body>
     <div class="container">
-        <h1>Create a New Thread</h1>
-        <p class="subtitle">Draw your ideas and share them with the community</p>
+        <h1>{% if threadingswitch.startswith('reply') %}Draw a Reply{% else %}Create a New Thread{% endif %}</h1>
+        <p class="subtitle">{% if threadingswitch.startswith('reply') %}Add your drawing and a description to the thread{% else %}Draw your ideas and share them with the community{% endif %}</p>
         
         <div class="toolbar">
             <div class="tools-group">
@@ -233,26 +233,45 @@
         
         <canvas id="drawingCanvas" width="900" height="400"></canvas>
         
-        <form id="threadForm" method="POST" action="/create_thread">
+        <form id="threadForm" method="POST" action="/{{ threadingswitch }}">
             <input type="hidden" id="whiteboardData" name="whiteboard_data">
             
+            {% if not threadingswitch.startswith('reply') %}
             <div class="form-group">
                 <label for="title">Thread Title *</label>
                 <input type="text" id="title" name="title" placeholder="Give your thread a title..." required>
             </div>
+            {% endif %}
             
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea id="description" name="description" placeholder="Add a description for your thread..."></textarea>
+                <textarea id="description" name="description" placeholder="{% if threadingswitch.startswith('reply') %}Write your reply...{% else %}Add a description for your thread...{% endif %}"></textarea>
             </div>
             
             <div class="button-group">
-                <a href="/create_thread" class="btn-cancel">Cancel</a>
-                <button type="submit" class="btn-submit">Create Thread</button>
+                <a href="/home" class="btn-cancel">Cancel</a>
+                <button type="submit" class="btn-submit">{% if threadingswitch.startswith('reply') %}Post Reply{% else %}Create Thread{% endif %}</button>
             </div>
         </form>
     </div>
     
+    {% if op_drawing %}
+    <img id="opDrawingSource" src="{{ op_drawing }}" style="display:none;">
+    {% endif %}
     <script src="{{ url_for('static', filename='js/drawing.js') }}"></script>
+    <script>
+        const opImg = document.getElementById('opDrawingSource');
+        if (opImg) {
+            const canvas = document.getElementById('drawingCanvas');
+            const ctx = canvas.getContext('2d');
+            opImg.onload = function() {
+                ctx.globalAlpha = 0.45;
+                ctx.drawImage(opImg, 0, 0, canvas.width, canvas.height);
+                ctx.globalAlpha = 1.0;
+            };
+            if (opImg.complete) opImg.onload();
+        }
+    </script>
 </body>
 </html>
+ 
