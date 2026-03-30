@@ -10,10 +10,21 @@
             padding: 0;
             box-sizing: border-box;
         }
+
+        :root {
+            --bg: #000000;
+            --bg-2: #1e1e1e;
+            --panel: #2a2a2a;
+            --card: #313131;
+            --white: #ebebeb;
+            --ink: #54a9dd;
+            --muted: #73a9d2;
+            --shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
         
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -22,7 +33,7 @@
         }
         
         .container {
-            background: white;
+            background: var(--panel);
             border-radius: 12px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             max-width: 1000px;
@@ -31,13 +42,13 @@
         }
         
         h1 {
-            color: #333;
+            color: var(--ink);
             margin-bottom: 10px;
             font-size: 28px;
         }
         
         .subtitle {
-            color: #666;
+            color: var(--white);
             margin-bottom: 30px;
             font-size: 14px;
         }
@@ -59,14 +70,14 @@
         .tools-divider {
             height: 30px;
             width: 1px;
-            background: #ddd;
+            background: white;
         }
         
         button {
             padding: 8px 16px;
-            border: 2px solid #667eea;
+            border: 2px solid var(--ink);
             background: white;
-            color: #667eea;
+            color: var(--ink);
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
@@ -75,13 +86,13 @@
         }
         
         button:hover {
-            background: #667eea;
-            color: white;
+            background: var(--muted);
+            color: var(--white);
         }
         
         button.active {
-            background: #667eea;
-            color: white;
+            background: var(--muted);
+            color: var(--white);
         }
         
         .color-picker {
@@ -104,8 +115,7 @@
         }
         
         .color-option.selected {
-            border-color: #333;
-            box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+            border-color: var(--white);
         }
         
         #drawingCanvas {
@@ -126,7 +136,7 @@
         label {
             display: block;
             margin-bottom: 8px;
-            color: #333;
+            color: var(--white);
             font-weight: 600;
             font-size: 14px;
         }
@@ -145,7 +155,7 @@
         input[type="text"]:focus,
         textarea:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: var(--ink);
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
         
@@ -161,7 +171,7 @@
         }
         
         .btn-submit {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--ink);
             color: white;
             border: none;
             padding: 12px 30px;

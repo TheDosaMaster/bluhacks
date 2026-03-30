@@ -1,7 +1,14 @@
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 from flask_sqlalchemy import SQLAlchemy
 import os
- 
+from dotenv import load_dotenv
+from google import genai
+
+
+
+load_dotenv()
+
+client = genai.Client(api_key=os.getenv("GENAI_API_KEY"))
 app = Flask(__name__, template_folder='templates')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -82,6 +89,8 @@ def home():
 def replymethod():
     if session.get('username') is None:
         return redirect(url_for('index'))
+    
+    
     thread_id = request.args.get('thread_id')
     threadingswitch = f"reply/{thread_id}"
     thread_obj = Thread.query.get_or_404(int(thread_id))
@@ -122,7 +131,21 @@ def reply(thread_id):
     new_post = Post(username=username, description=description, whiteboard_data=drawing, thread=thread)
     db.session.add(new_post)
     db.session.commit()
-    return redirect(url_for('thread', thread_id=thread_id))
+    gemini_response = None
+    if "ask gemini" in description:
+        transcript = ""
+        for i in thread.posts:
+            transcript += f"{i.username} said: {i.description}\n"
+        response = client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents=f"given the following transcript:{transcript}. Give an appropriate response to them"
+        )
+        gemini_response = response.text
+    return redirect(url_for('thread', thread_id=thread_id, gemini_response = gemini_response))
+@app.route('/signout')
+def signout():
+    session.clear()
+    return redirect(url_for('index'))
  
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=8080)
