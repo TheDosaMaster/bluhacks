@@ -329,13 +329,15 @@
             <p style="color:#888; font-family: monospace;">This thread has no posts.</p>
         {% endif %}
 
-        {% if gemini_response %}
+        {% if gemini_response != None %}
         <div class="gemini-box">
             <div class="gemini-header">
                 <div class="gemini-icon">✨</div>
                 <span class="gemini-label">Gemini Response</span>
             </div>
-            <div class="gemini-body">{{ gemini_response }}</div>
+            <div class="gemini-body">
+                <h3>{{ gemini_response }}</h3>
+            </div>
         </div>
         {% endif %}
 

@@ -102,7 +102,7 @@ def thread(thread_id):
     if session.get('username') is None:
         return redirect(url_for('index'))
     thread_obj = Thread.query.get_or_404(thread_id)
-    return render_template('thread.html', thread=thread_obj, username=session['username'])
+    return render_template('thread.html', thread=thread_obj, username=session['username'],gemini_response=session.get('gemini_response'))
  
 @app.route('/create_thread', methods=['POST'])
 def create_thread():
@@ -131,17 +131,18 @@ def reply(thread_id):
     new_post = Post(username=username, description=description, whiteboard_data=drawing, thread=thread)
     db.session.add(new_post)
     db.session.commit()
-    gemini_response = None
+    session['gemini_response'] = None
     if "ask gemini" in description:
         transcript = ""
         for i in thread.posts:
             transcript += f"{i.username} said: {i.description}\n"
         response = client.models.generate_content(
-            model="gemini-2.0-flash",
+            model="gemini-2.5-flash",
             contents=f"given the following transcript:{transcript}. Give an appropriate response to them"
         )
-        gemini_response = response.text
-    return redirect(url_for('thread', thread_id=thread_id, gemini_response = gemini_response))
+        session['gemini_response'] = response.text
+        
+    return redirect(url_for('thread', thread_id=thread_id))
 @app.route('/signout')
 def signout():
     session.clear()
