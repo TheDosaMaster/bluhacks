@@ -209,7 +209,7 @@
         }
         .reply-btn:hover { opacity: 0.85; }
 
-        /* ── Gemini response ── */
+        
         .gemini-box {
             margin-top: 24px;
             border: 1px solid #4a3f6b;
@@ -264,13 +264,13 @@
 
         {% if thread.posts %}
 
-        <!-- TITLE BAR — sits on top of OP post, no gap between them -->
+        
         <div class="thread-title-bar">
             <div class="thread-label">thread</div>
             <h1 class="thread-title">{{ thread.title }}</h1>
         </div>
 
-        <!-- OP POST — visually joined to title bar above -->
+       
         <div class="op-post">
             <div class="post-header">
                 <div class="avatar">{{ thread.posts[0].username[0].upper() }}</div>
@@ -289,7 +289,7 @@
             {% endif %}
         </div>
 
-        <!-- REPLIES — indented beneath OP, connected by a vertical line -->
+        
         <div class="replies-section">
 
             {% if thread.posts | length > 1 %}
