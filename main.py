@@ -4,8 +4,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
-
-
+from sqlalchemy.dialects.mysql import MEDIUMTEXT, LONGTEXT
 load_dotenv()
 
 client = genai.Client(api_key=os.getenv("GENAI_API_KEY"))
@@ -25,7 +24,7 @@ class Post(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     thread_id = db.Column(db.Integer, db.ForeignKey('thread.id'), nullable=False)
     username = db.Column(db.String(80), nullable=False)
-    whiteboard_data = db.Column(db.Text, nullable=True)
+    whiteboard_data = db.Column(LONGTEXT, nullable=False)
     description = db.Column(db.Text, nullable=True)
  
 class Thread(db.Model):
